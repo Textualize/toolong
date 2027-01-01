@@ -90,7 +90,7 @@ TIMESTAMP_FORMATS = [
     ),
     TimestampFormat(
         r"\d{13}",
-        lambda s: datetime.fromtimestamp(int(s)),
+        lambda s: datetime.fromtimestamp(int(s) / 1000),
     ),
 ]
 
@@ -102,7 +102,7 @@ def parse(line: str) -> tuple[TimestampFormat | None, datetime | None]:
         match = re.search(regex, line)
         if match is not None:
             try:
-                return timestamp, parse_callable(match.string)
+                return timestamp, parse_callable(match.group(0))
             except ValueError:
                 continue
     return None, None
