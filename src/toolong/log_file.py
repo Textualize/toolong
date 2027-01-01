@@ -185,7 +185,7 @@ class LogFile:
             monotonic = time.monotonic
             break_time = monotonic()
 
-            if log_mmap[-1] != "\n":
+            if log_mmap[-1:] != b"\n":
                 batch.append(position)
 
             while (position := rfind(b"\n", 0, position)) != -1:
